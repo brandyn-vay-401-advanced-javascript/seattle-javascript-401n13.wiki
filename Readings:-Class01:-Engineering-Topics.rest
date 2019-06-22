@@ -1,16 +1,16 @@
 1. How to Solve Programming Problems (https://simpleprogrammer.com/solving-problems-breaking-it-down/)
-  ...A. Algorithm Type Programming Problems
-      ...* Read the problem twice
-         ...* Read the problem 3-4 times
-            ...* Can you explain the problem to another person
-            ...* The better you understand the problem, the easier it will be to solve
-            ...* If you are given an example
-               ...* Work through the examples and make sure you understand why the answers are correct for       
+    A. Algorithm Type Programming Problems
+        * Read the problem twice
+           * Read the problem 3-4 times
+              * Can you explain the problem to another person
+              * The better you understand the problem, the easier it will be to solve
+              * If you are given an example
+                 * Work through the examples and make sure you understand why the answers are correct for       
                     each one.
-        ...* Solve the problem manually with 3 sets of sample data
-            ...* **NOTHING CAN BE AUTOMATED THAT CANNOT BE DONE MANUALLY!**
-            ...* Programming is automation plain and simple
-                ...* You may have the ability to skip the manual steps and jump directly to code, but there is a          
+          * Solve the problem manually with 3 sets of sample data
+              * **NOTHING CAN BE AUTOMATED THAT CANNOT BE DONE MANUALLY!**
+              * Programming is automation plain and simple
+                  * You may have the ability to skip the manual steps and jump directly to code, but there is a          
                     manual process which is the foundation of any code you write.
               * You solve should be able to take the problem with at least three different inputs to make sure you    
                 really understand your solution and that it will work for more than one case.
