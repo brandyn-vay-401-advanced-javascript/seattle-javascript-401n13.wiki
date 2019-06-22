@@ -51,45 +51,44 @@
         * Notice how I write down each little step and why.
 
 2. Pretend Your Time is Worth $1000/Hour (https://medium.com/swlh/pretend-your-time-is-worth-1-000-hour-and-youll-become-100x-more-productive-f04628bb3e6d)
-     A. **Placed a high value on your time?**
-          * Most people value their time far less than it’s worth.
-          * You’d become more productive, focused, and effective.
-     B. **Busyness” Isn’t a Badge of Honor; It’s a Sign of Weakness**
-          * It takes discipline to not become busy.
-          * If you let it, your world and the people around you will take all of your time.
-              * Your time is like you paycheck, if you don't budget for things, you will have nothing left over by  
-                the end of the month.
-          * **The most successful people are not busy. They are focused.**
-              * Are you focused, taking steps towards what truly matters?
-                  * Or are you just busy?
-          * When you’re busy, you are on autopilot. You can’t see the hours slipping away, time you’ll never get 
-            back.
-          * You are in charge of your time
-     C. **Busyness and Stress Are the Enemy**
-          * Most people take being busy as a badge of honor
-              * Busyness is nothing more than a distraction, people just like feeling busy
-          * Successful people don't tolerate busywork or distractions, they have a crystal clear vision on their 
-            goals and do what they need to do to get there every day.
-          * If you let people know your time is free and low-valued, people will treat it as such.
-              * But if you teach people that your time is expensive, important, and valuable, then people will 
-                respond in kind.
-     B. **You Can Do Amazing Things, But Only If You Have Time to Do Them**
-          * Say NO more
-          * Successful people say no to most thing because most things won't get them to where they really want to 
-            be.
+  A. **Placed a high value on your time?**
+    * Most people value their time far less than it’s worth.
+    * You’d become more productive, focused, and effective.
+  B. **Busyness” Isn’t a Badge of Honor; It’s a Sign of Weakness**
+    * It takes discipline to not become busy.
+    * If you let it, your world and the people around you will take all of your time.
+      * Your time is like you paycheck, if you don't budget for things, you will have nothing left over by  
+        the end of the month.
+    * **The most successful people are not busy. They are focused.**
+    * Are you focused, taking steps towards what truly matters?
+      * Or are you just busy?
+    * When you’re busy, you are on autopilot. You can’t see the hours slipping away, time you’ll never get 
+      back.
+    * You are in charge of your time
+  C. **Busyness and Stress Are the Enemy**
+     * Most people take being busy as a badge of honor
+       * Busyness is nothing more than a distraction, people just like feeling busy
+     * Successful people don't tolerate busywork or distractions, they have a crystal clear vision on their 
+       goals and do what they need to do to get there every day.
+     * If you let people know your time is free and low-valued, people will treat it as such.
+       * But if you teach people that your time is expensive, important, and valuable, then people will 
+         respond in kind.
+   B. **You Can Do Amazing Things, But Only If You Have Time to Do Them**
+      * Say NO more
+      * Successful people say no to most thing because most things won't get them to where they really want to 
+        be.
 3. Five Whys and Five Hows (http://asq.org/healthcare-use/why-quality/five-whys.html)
-     A. What It Is
-          * A questioning Process
-          * The five why's are used for getting down to the core of the problem
-          * The five how's are used to develop the details of a solution to the problem
-     B. When to Use It
-          * The five why's can be used with brainstorming or **the cause and effect diagram**.
-          * The five hows can be used with brainstorming and **the solution-and-effect diagram**.
-          * Both methods are techniques to expand the horizon of a team searching for answers
-     C. How to Use It
-          * Draw a box at the top of a piece of flip chart paper and clearly write down the problem or solution to 
-            be explored.
-          * Below the statement box draw five lines in descending order.
-          * Ask the “Why” or “How” question five times and write the answers on the lines drawn from number one to 
-            five.
-          * It may take less or more than five times to reach the root cause or solution.
+  A. What It Is
+    * A questioning Process
+    * The five why's are used for getting down to the core of the problem
+    * The five how's are used to develop the details of a solution to the problem
+  B. When to Use It
+    * The five why's can be used with brainstorming or **the cause and effect diagram**.
+    * The five hows can be used with brainstorming and **the solution-and-effect diagram**.
+    * Both methods are techniques to expand the horizon of a team searching for answers
+  C. How to Use It
+    * Draw a box at the top of a piece of flip chart paper and clearly write down the problem or solution to be     
+      explored.
+    * Below the statement box draw five lines in descending order.
+    * Ask the “Why” or “How” question five times and write the answers on the lines drawn from number one to five.
+    * It may take less or more than five times to reach the root cause or solution.
