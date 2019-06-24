@@ -1,4 +1,4 @@
-1. How to Solve Programming Problems (https://simpleprogrammer.com/solving-problems-breaking-it-down/)
+1. ## How to Solve Programming Problems (https://simpleprogrammer.com/solving-problems-breaking-it-down/)
   A. Algorithm Type Programming Problems
     * Read the problem twice
        * Read the problem 3-4 times
