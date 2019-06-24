@@ -50,13 +50,13 @@
           * Etc
         * Notice how I write down each little step and why.
 
-2. Pretend Your Time is Worth $1000/Hour ([Article]https://medium.com/swlh/pretend-your-time-is-worth-1-000-hour-and-youll-become-100x-more-productive-f04628bb3e6d)
-  A. **Placed a high value on your time?**
+2. Pretend Your Time is Worth $1000/Hour [Article](https://medium.com/swlh/pretend-your-time-is-worth-1-000-hour-and-youll-become-100x-more-productive-f04628bb3e6d)
+  * **Placed a high value on your time?**
     * Most people value their time far less than it’s worth.
     * You’d become more productive, focused, and effective.
-  B. **Busyness” Isn’t a Badge of Honor; It’s a Sign of Weakness**
+  * **Busyness” Isn’t a Badge of Honor; It’s a Sign of Weakness**
     * It takes discipline to not become busy.
-    * If you let it, your world and the people around you will take all of your time.
+      * If you let it, your world and the people around you will take all of your time.
       * Your time is like you paycheck, if you don't budget for things, you will have nothing left over by  
         the end of the month.
     * **The most successful people are not busy. They are focused.**
@@ -65,19 +65,19 @@
     * When you’re busy, you are on autopilot. You can’t see the hours slipping away, time you’ll never get 
       back.
     * You are in charge of your time
-  C. **Busyness and Stress Are the Enemy**
-     * Most people take being busy as a badge of honor
-       * Busyness is nothing more than a distraction, people just like feeling busy
-     * Successful people don't tolerate busywork or distractions, they have a crystal clear vision on their 
+  * **Busyness and Stress Are the Enemy**
+    * Most people take being busy as a badge of honor
+      * Busyness is nothing more than a distraction, people just like feeling busy
+    * Successful people don't tolerate busywork or distractions, they have a crystal clear vision on their 
        goals and do what they need to do to get there every day.
-     * If you let people know your time is free and low-valued, people will treat it as such.
-       * But if you teach people that your time is expensive, important, and valuable, then people will 
+    * If you let people know your time is free and low-valued, people will treat it as such.
+      * But if you teach people that your time is expensive, important, and valuable, then people will 
          respond in kind.
-   B. **You Can Do Amazing Things, But Only If You Have Time to Do Them**
-      * Say NO more
-      * Successful people say no to most thing because most things won't get them to where they really want to 
-        be.
-3. Five Whys and Five Hows ([Article]http://asq.org/healthcare-use/why-quality/five-whys.html)
+   * **You Can Do Amazing Things, But Only If You Have Time to Do Them**
+     * Say NO more
+     * Successful people say no to most thing because most things won't get them to where they really want to 
+       be.
+3. Five Whys and Five Hows [Article](http://asq.org/healthcare-use/why-quality/five-whys.html)
   A. What It Is
     * A questioning Process
     * The five why's are used for getting down to the core of the problem
