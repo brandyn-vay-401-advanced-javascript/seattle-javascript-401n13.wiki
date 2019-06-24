@@ -78,15 +78,15 @@
      * Successful people say no to most thing because most things won't get them to where they really want to 
        be.
 3. Five Whys and Five Hows [Article](http://asq.org/healthcare-use/why-quality/five-whys.html)
-  A. What It Is
+  * What It Is
     * A questioning Process
     * The five why's are used for getting down to the core of the problem
     * The five how's are used to develop the details of a solution to the problem
-  B. When to Use It
+  * When to Use It
     * The five why's can be used with brainstorming or **the cause and effect diagram**.
     * The five hows can be used with brainstorming and **the solution-and-effect diagram**.
     * Both methods are techniques to expand the horizon of a team searching for answers
-  C. How to Use It
+  * How to Use It
     * Draw a box at the top of a piece of flip chart paper and clearly write down the problem or solution to be     
       explored.
     * Below the statement box draw five lines in descending order.
