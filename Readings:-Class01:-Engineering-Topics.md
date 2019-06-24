@@ -1,11 +1,11 @@
-1. ## How to Solve Programming Problems (https://simpleprogrammer.com/solving-problems-breaking-it-down/)
+1. How to Solve Programming Problems ([Article]https://simpleprogrammer.com/solving-problems-breaking-it-down/)
   A. Algorithm Type Programming Problems
     * Read the problem twice
        * Read the problem 3-4 times
-          * Can you explain the problem to another person
-          * The better you understand the problem, the easier it will be to solve
-          * If you are given an example
-            * Work through the examples and make sure you understand why the answers are correct for each one.
+         * Can you explain the problem to another person
+         * The better you understand the problem, the easier it will be to solve
+         * If you are given an example
+           * Work through the examples and make sure you understand why the answers are correct for each one.
     * Solve the problem manually with 3 sets of sample data
       * **NOTHING CAN BE AUTOMATED THAT CANNOT BE DONE MANUALLY!**
       * Programming is automation plain and simple
@@ -50,7 +50,7 @@
           * Etc
         * Notice how I write down each little step and why.
 
-2. Pretend Your Time is Worth $1000/Hour (https://medium.com/swlh/pretend-your-time-is-worth-1-000-hour-and-youll-become-100x-more-productive-f04628bb3e6d)
+2. Pretend Your Time is Worth $1000/Hour ([Article]https://medium.com/swlh/pretend-your-time-is-worth-1-000-hour-and-youll-become-100x-more-productive-f04628bb3e6d)
   A. **Placed a high value on your time?**
     * Most people value their time far less than it’s worth.
     * You’d become more productive, focused, and effective.
@@ -77,7 +77,7 @@
       * Say NO more
       * Successful people say no to most thing because most things won't get them to where they really want to 
         be.
-3. Five Whys and Five Hows (http://asq.org/healthcare-use/why-quality/five-whys.html)
+3. Five Whys and Five Hows ([Article]http://asq.org/healthcare-use/why-quality/five-whys.html)
   A. What It Is
     * A questioning Process
     * The five why's are used for getting down to the core of the problem
