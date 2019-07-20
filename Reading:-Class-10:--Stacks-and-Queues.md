@@ -33,4 +33,25 @@
         4. Finally, we return the Temp node.
             * [Return Stack Diagram](https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-10/resources/images/popStack5.PNG)
     * Peek O(1)
+        * When conducting a Peek, you will only be viewing the Top node of the stack. Traditionally, you always want to Peek before conducting a Pop. This will ensure that you do not receive a NullExceptionError on your Pop action.
+            * Pseudo code for `Peek`.
+                * ALGORITHM Peek()
+                  // INPUT <-- none
+                  // OUTPUT <-- Node of top of stack
+
+	          return Top
+        * We do not re-assign the Next property when we Peek because we want to keep the reference to the next node in the stack. This will allow the Top to stay the top until we decide to Pop.
+2. Queue 
+    * Common terms for a queue
+        a. Enqueue - Nodes or items that are added to the queue.
+        b. Dequeue - Nodes or items that are removed from the queue.
+        c. Front - This is the front/first node of the queue.
+        d. Rear - This is the rear/last node of the queue.
+        e. Peek - When you Peek you will view the Top node in the stack. If the stack is empty, and you    don’t Peek, you will receive a NullReferenceException.
+    * Queues follow these concepts:
+        * FIFO - First In First Out - This means that the first item in the queue will be the first item out of the queue.
+        * LILO - Last In Last Out - This means that the last item in the queue will be the last item out of the queue.
+    * Here is what a Queue looks like:
+        * [Queue Diagram](https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-10/resources/images/Queue.PNG)
+    * Enqueue O(1)
         * 
