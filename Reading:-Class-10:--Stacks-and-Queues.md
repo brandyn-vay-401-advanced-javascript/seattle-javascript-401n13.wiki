@@ -54,4 +54,21 @@
     * Here is what a Queue looks like:
         * [Queue Diagram](https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-10/resources/images/Queue.PNG)
     * Enqueue O(1)
+        * When you add an item to a queue, you use the `Enqueue` action. This is done with an O(1) operation in time because it does not matter how many other items live in the queue, it takes the same amount of time to preform the operation.
+        * Adding a node to a queue:
+            * [Adding Node Diagram](https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-10/resources/images/Enqueue1.PNG)
+        a. First, we need to change the `Next` property of `Node5` to point to the node we are adding.
+            * The only way we have access to Node5 is through our reference type Rear. Following the rules of reference types, this means that we must change Rear.Next to Node6.
+            * [First Diagram](https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-10/resources/images/Enqueue2.PNG)
+        b. After we have set the `Next` property, we can re-assign the `Rear` reference to point to `Node6`.
+            * This allows us to keep a reference of where the Rear is, and we can continue to Enqueue nodes into the queue as needed.
+            * [Second Diagram](https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-10/resources/images/Enqueue3.PNG)
+        * Pseudo code for `Enqueue` method
+            * ALGORITHM Enqueue(node)
+              // INPUT <-- Node to add to queue
+              // OUTPUT <-- none
+
+	            Rear.Next <-- node
+	            Rear <-- node
+    * Dequeue O(1)
         * 
