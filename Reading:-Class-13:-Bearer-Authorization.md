@@ -32,5 +32,6 @@
       * Contains the claim
       *  Claims are statements about an entity (typically, the user) and additional data
       * There are three types of claims
-        * **Registered claims:** These are a set of predefined claims which are not mandatory but recommended, to provide a set of useful, claims.
-      
+        * **Registered claims:** These are a set of predefined claims which are not mandatory but recommended, to provide a set of useful, claims. 
+        * Some of them are: iss (issuer), exp (expiration time), sub (subject), aud (audience), and others.
+        * 
