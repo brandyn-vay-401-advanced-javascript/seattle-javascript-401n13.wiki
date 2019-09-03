@@ -58,3 +58,21 @@
               return <h1>Hello, Stranger.</h1>;
             }
             ```
+    * ### Specifying Attributes with JSX
+      * You may use quotes to specify string literals as attributes:
+        * `const element = <div tabIndex="0"></div>;`
+      * You may also use curly braces to embed a JavaScript expression in an attribute:
+        * `const element = <img src={user.avatarUrl}></img>;`
+      * Don’t put quotes around curly braces when embedding a JavaScript expression in an attribute. You should either use quotes (for string values) or curly braces (for expressions), but not both in the same attribute.
+    * ### Specifying Children with JSX
+      * a tag is empty, you may close it immediately with />, like XML:
+        * `const element = <img src={user.avatarUrl} />;`
+      * JSX tags may contain children:
+        * ```
+          const element = (
+            <div>
+              <h1>Hello!</h1>
+              <h2>Good to see you here.</h2>
+            </div>
+          );
+          ```
