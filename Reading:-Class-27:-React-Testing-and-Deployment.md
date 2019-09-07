@@ -33,4 +33,4 @@
         wrapper.find('button').simulate('click');
         expect(onButtonClick).to.have.property('callCount', 1);
       });
-    });```
+    });
