@@ -141,8 +141,9 @@
       * **build** where we run npm run build
       * **post-build** which copies over the build artifacts to S3
     * With our CodeBuild build YAML in hand, we just need to set up our CodeBuild configuration in our CloudFormation template
+
       * ```
-cCodeBuild:
+          CodeBuild:
           Type: 'AWS::CodeBuild::Project'
           Properties:
             Name: !Sub ${AWS::StackName}-CodeBuild
