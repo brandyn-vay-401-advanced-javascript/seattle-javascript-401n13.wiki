@@ -23,14 +23,14 @@
             <MyComponent>
               <div className="unique" />
             </MyComponent>
-        ));
-        expect(wrapper.contains(<div className="unique" />)).to.equal(true);
-      });
+          ));
+          expect(wrapper.contains(<div className="unique" />)).to.equal(true);
+        });
 
-      it('simulates click events', () => {
-        const onButtonClick = sinon.spy();
-        const wrapper = shallow(<Foo onButtonClick={onButtonClick} />);
-        wrapper.find('button').simulate('click');
-        expect(onButtonClick).to.have.property('callCount', 1);
+        it('simulates click events', () => {
+          const onButtonClick = sinon.spy();
+          const wrapper = shallow(<Foo onButtonClick={onButtonClick} />);
+          wrapper.find('button').simulate('click');
+          expect(onButtonClick).to.have.property('callCount', 1);
+        });
       });
-    });
