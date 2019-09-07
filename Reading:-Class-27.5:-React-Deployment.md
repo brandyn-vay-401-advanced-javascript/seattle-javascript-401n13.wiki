@@ -49,3 +49,56 @@
               WebsiteConfiguration:
                 IndexDocument: index.html
         ```
+    * In our template, we create an S3 bucket which we will name “DeployBucket” and configure it for static website hosting.
+    * At this point we could just upload our files to this bucket and serve the content directly from the bucket at the S3 website URL <bucket-name>.s3-website-<AWS-region>.amazonaws.com. However any actual production would want to use a CDN to minimize page load times.
+
+---
+
+  * **CloudFront**
+    * To meet the CDN requirement we will use Amazon’s CDN, CloudFront. Even if you think you don’t need a CDN for your website, CloudFront is still useful if you want to configure your site to use SSL.
+    * We can use CloudFront and configure it to serve files from our S3 bucket by creating another resource config YAML object under `Resources`:
+
+      * ```
+        AWSTemplateFormatVersion: 2010-09-09
+        Resources:
+          DeployBucket:
+            Type: 'AWS::S3::Bucket'
+            Properties:
+              # Technically we don't need the S3 bucket configured
+              # as a website, but I included it for the sake of completion.
+              WebsiteConfiguration:
+                IndexDocument: index.html
+          Distribution:
+            Type: "AWS::CloudFront::Distribution"
+            Properties:
+              DistributionConfig:
+                Origins:
+                  - 
+                    # Use the DeployBucket as the CDN origin
+                    DomainName: !GetAtt DeployBucket.DomainName
+                    Id: !Ref DeployBucket
+                    S3OriginConfig:
+                      OriginAccessIdentity: ''
+                DefaultRootObject: index.html
+                Enabled: true
+                # Configure the caching behavior for our CDN
+                DefaultCacheBehavior: 
+                  MinTTL: 86400  # 1 day
+                  MaxTTL: 31536000  # 1 year
+                  ForwardedValues: 
+                    QueryString: true
+                  TargetOriginId: !Ref DeployBucket
+                  ViewerProtocolPolicy: "redirect-to-https"   # we want to force HTTPS
+        ```
+    * In our config we have configured a single CloudFront distribution to use our DeployBucket as an origin. Once we put our assets in the S3 bucket, CloudFront will automatically pull requested files from the bucket when they’re requested and cache the files in the CloudFront network.
+      * It is important that we configure reasonable cache settings to avoid excessive data transfer between our S3 bucket and CloudFront since AWS charges traffic between S3 and CloudFront.
+    * With our S3 and CloudFront distribution configured, now we just need a way to get our React files into the S3 bucket.
+
+---
+
+  * **CodeBuild**
+    * To run the React npm build script we need a node environment with npm installed. For this we will use **CodeBuild**.
+      * Is a build service that provides build environments for all of the major programming languages and frameworks such as NodeJS. Configuring CodeBuild is similar to CloudFormation, all you need is a YAML file which CodeBuild refers to as a build spec file.
+        * ```
+
+          ```
