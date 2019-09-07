@@ -141,4 +141,101 @@ true, `componentDidMount` is not called on the component, and `componentDidUpdat
 
 ---
 
-4. 
+4. ## Snapshot Testing
+  * Snapshot tests are a very useful tool whenever you want to make sure your UI does not change unexpectedly.
+  * A typical snapshot test case for a mobile app renders a UI component, takes a snapshot, then compares it to a reference snapshot file stored alongside the test. The test will fail if the two snapshots do not match: either the change is unexpected, or the reference snapshot needs to be updated to the new version of the UI component.
+  * **Snapshot Testing with Jest**
+    * Instead of rendering the graphical UI, which would require building the entire app, you can use a test renderer to quickly generate a serializable value for your React tree.
+      * ```
+        import React from 'react';
+        import Link from '../Link.react';
+        import renderer from 'react-test-renderer';
+
+        it('renders correctly', () => {
+          const tree = renderer
+            .create(<Link page="http://www.facebook.com">Facebook</Link>)
+            .toJSON();
+          expect(tree).toMatchSnapshot();
+        });
+        ```
+    * The first time this test is run, Jest creates a snapshot file that looks like this:
+      * ```
+        exports[`renders correctly 1`] = `
+        <a
+          className="normal"
+          href="http://www.facebook.com"
+          onMouseEnter={[Function]}
+          onMouseLeave={[Function]}
+        >
+          Facebook
+        </a>
+        `;
+        ```
+    * The snapshot artifact should be committed alongside code changes, and reviewed as part of your code review process. Jest uses pretty-format to make snapshots human-readable during code review.
+    * **Updating Snapshots**
+      * When a snapshot test fails after a bug has been introduced. When that happens, go ahead and fix the issue and make sure your snapshot tests are passing again.
+      * One such situation can arise if we intentionally change the address the Link component in our example is pointing to.
+        * ```
+          // Updated test case with a Link to a different address
+          it('renders correctly', () => {
+            const tree = renderer
+              .create(<Link page="http://www.instagram.com">Instagram</Link>)
+              .toJSON();
+            expect(tree).toMatchSnapshot();
+          });
+          ```
+      * In that case, Jest will print this output:
+        * ![Jest Test Output](https://jestjs.io/img/content/failedSnapshotTest.png)
+      * Since we just updated our component to point to a different address, it's reasonable to expect changes in the snapshot for this component. Our snapshot test case is failing because the snapshot for our updated component no longer matches the snapshot artifact for this test case.
+      * To resolve this, we will need to update our snapshot artifacts. You can run Jest with a flag that will tell it to re-generate snapshots:
+        * `jest --updateSnapshot`
+      * Go ahead and accept the changes by running the above command. You may also use the equivalent single-character -u flag to re-generate snapshots if you prefer. This will re-generate snapshot artifacts for all failing snapshot tests.
+        * If we had any additional failing snapshot tests due to an unintentional bug, we would need to fix the bug before re-generating snapshots to avoid recording snapshots of the buggy behavior.
+      * If you'd like to limit which snapshot test cases get re-generated, you can pass an additional `--testNamePattern` flag to re-record snapshots only for those tests that match the pattern.
+
+---
+
+5. ## Best Practices
+  * Snapshots are a fantastic tool for identifying unexpected interface changes within your application – whether that interface is an API response, UI, logs, or error messages. As with any testing strategy, there are some best-practices you should be aware of, and guidelines you should follow, in order to use them effectively.
+  1. ### Treat snapshots as code
+    * Commit snapshots and review them as part of your regular code review process. This means treating snapshots as you would any other type of test or code in your project.
+    * Ensure that your snapshots are readable by keeping them focused, short, and by using tools that enforce these stylistic conventions.
+    * As mentioned previously, Jest uses `pretty-format` to make snapshots human-readable, but you may find it useful to introduce additional tools, like `eslint-plugin-jest` with its `no-large-snapshots` option, or `snapshot-diff` with its component snapshot comparison feature, to promote committing short, focused assertions.
+    * The goal is to make it easy to review snapshots in pull requests, and fight against the habit of simply regenerating snapshots when test suites fail instead of examining the root causes of their failure.
+  2. ### Tests should be deterministic
+    * Your tests should be deterministic. Running the same tests multiple times on a component that has not changed should produce the same results every time. You're responsible for making sure your generated snapshots do not include platform specific or other non-deterministic data.
+    * For example, if you have a Clock component that uses Date.now(), the snapshot generated from this component will be different every time the test case is run. In this case we can mock the Date.now() method to return a consistent value every time the test is run:
+      * `Date.now = jest.fn(() => 1482363367071);`
+    * Now, every time the snapshot test case runs, `Date.now()` will return `1482363367071` consistently. This will result in the same snapshot being generated for this component regardless of when the test is run.
+  3. ### Use descriptive snapshot names
+    * Always strive to use descriptive test and/or snapshot names for snapshots. The best names describe the expected snapshot content. This makes it easier for reviewers to verify the snapshots during review, and for anyone to know whether or not an outdated snapshot is the correct behavior before updating.
+    * For example, compare:
+      * ```
+        exports[`<UserName /> should handle some test case`] = `null`;
+
+        exports[`<UserName /> should handle some other test case`] = `
+        <div>
+          Alan Turing
+        </div>
+        `;
+        ```
+    * To:
+      * ```
+        exports[`<UserName /> should render null`] = `null`;
+
+        exports[`<UserName /> should render Alan Turing`] = `
+        <div>
+          Alan Turing
+        </div>
+        `;
+        ```
+    * Since the later describes exactly what's expected in the output, it's easy to see when it's wrong:
+      * ```
+        exports[`<UserName /> should render null`] = `
+        <div>
+          Alan Turing
+        </div>
+        `;
+
+        exports[`<UserName /> should render Alan Turing`] = `null`;
+        ```
