@@ -100,39 +100,152 @@
     * To run the React npm build script we need a node environment with npm installed. For this we will use **CodeBuild**.
       * Is a build service that provides build environments for all of the major programming languages and frameworks such as NodeJS. Configuring CodeBuild is similar to CloudFormation, all you need is a YAML file which CodeBuild refers to as a build spec file.
         * ```
-version: 0.1
-phases:
-  pre_build:
-    commands:
-      - echo Installing source NPM dependencies...
-      - npm install
-  build:
-    commands:
-      - echo Build started on `date`
-      - npm run build
-  post_build:
-    commands:
-      # copy the contents of /build to S3
-      - aws s3 cp --recursive --acl public-read ./build s3://${DeployBucket}/ 
-      # set the cache-control headers for service-worker.js to prevent
-      # browser caching
-      - >
-        aws s3 cp --acl public-read 
-        --cache-control="max-age=0, no-cache, no-store, must-revalidate" 
-        ./build/service-worker.js s3://${DeployBucket}/
-      # set the cache-control headers for index.html to prevent
-      # browser caching
-      - >
-        aws s3 cp --acl public-read 
-        --cache-control="max-age=0, no-cache, no-store, must-revalidate" 
-        ./build/index.html s3://${DeployBucket}/
-      # invalidate the CloudFront cache for index.html and service-worker.js
-      # to force CloudFront to update its edge locations with the new versions
-      - >
-        aws cloudfront create-invalidation --distribution-id ${Distribution} 
-        --paths /index.html /service-worker.js
-artifacts:
-  files:
-    - '**/*'
-  base-directory: build
+          version: 0.1
+          phases:
+            pre_build:
+              commands:
+                - echo Installing source NPM dependencies...
+                - npm install
+            build:
+              commands:
+                - echo Build started on `date`
+                - npm run build
+            post_build:
+              commands:
+                # copy the contents of /build to S3
+                - aws s3 cp --recursive --acl public-read ./build s3://${DeployBucket}/ 
+                # set the cache-control headers for service-worker.js to prevent
+                # browser caching
+                - >
+                  aws s3 cp --acl public-read 
+                  --cache-control="max-age=0, no-cache, no-store, must-revalidate" 
+                  ./build/service-worker.js s3://${DeployBucket}/
+                # set the cache-control headers for index.html to prevent
+                # browser caching
+                - >
+                  aws s3 cp --acl public-read 
+                  --cache-control="max-age=0, no-cache, no-store, must-revalidate" 
+                  ./build/index.html s3://${DeployBucket}/
+                # invalidate the CloudFront cache for index.html and service-worker.js
+                # to force CloudFront to update its edge locations with the new versions
+                - >
+                  aws cloudfront create-invalidation --distribution-id ${Distribution} 
+                  --paths /index.html /service-worker.js
+          artifacts:
+            files:
+              - '**/*'
+            base-directory: build
           ```
+    * The build steps are broken up into 3 phases
+      * **pre-build** which installs npm dependencies
+      * **build** where we run npm run build
+      * **post-build** which copies over the build artifacts to S3
+    * With our CodeBuild build YAML in hand, we just need to set up our CodeBuild configuration in our CloudFormation template
+      * ```
+cCodeBuild:
+          Type: 'AWS::CodeBuild::Project'
+          Properties:
+            Name: !Sub ${AWS::StackName}-CodeBuild
+            ServiceRole: !GetAtt CodeBuildRole.Arn
+            Artifacts:
+              # The downloaded source code for the build will come from 
+        CodePipeline
+              Type: CODEPIPELINE
+              Name: MyProject
+            Source: 
+              Type: CODEPIPELINE
+            Environment:
+              # Linux container with node installed
+              ComputeType: BUILD_GENERAL1_SMALL
+              Type: LINUX_CONTAINER
+              Image: "aws/codebuild/nodejs:8.11.0"
+            Source:
+              Type: CODEPIPELINE
+              BuildSpec: !Sub |
+                version: 0.1
+                phases:
+                  pre_build:
+                    commands:
+                      - echo Installing source NPM dependencies...
+                      - npm install
+                  build:
+                    commands:
+                      - echo Build started on `date`
+                      - npm run build
+                  post_build:
+                    commands:
+                      # copy the contents of /build to S3
+                      - aws s3 cp --recursive --acl public-read ./build         s3://${DeployBucket}/ 
+                      # set the cache-control headers for service-worker.js to prevent
+                      # browser caching
+                      - >
+                        aws s3 cp --acl public-read 
+                        --cache-control="max-age=0, no-cache, no-store, must-revalidate" 
+                        ./build/service-worker.js s3://${DeployBucket}/
+                      # set the cache-control headers for index.html to prevent
+                      # browser caching
+                      - >
+                        aws s3 cp --acl public-read 
+                        --cache-control="max-age=0, no-cache, no-store, must-revalidate" 
+                        ./build/index.html s3://${DeployBucket}/
+                      # invalidate the CloudFront cache for index.html and service-worker.js
+                      # to force CloudFront to update its edge locations with the new versions
+                      - >
+                        aws cloudfront create-invalidation --distribution-id ${Distribution} 
+                        --paths /index.html /service-worker.js
+                artifacts:
+                  files:
+                    - '**/*'
+                  base-directory: build
+        # IAM role that allows CodeBuild to interact with S3, CloudWatch, and                         CloudFront
+        CodeBuildRole:
+          Type: AWS::IAM::Role
+          Properties:
+            AssumeRolePolicyDocument:
+              Version: "2012-10-17"
+              Statement:
+                - 
+                  Effect: Allow
+                  Principal:
+                    Service:
+                      - "codebuild.amazonaws.com"
+                  Action:
+                    - "sts:AssumeRole"
+            Path: /service-role/
+            Policies:
+              - PolicyName: root
+                PolicyDocument:
+                  Version: "2012-10-17"
+                  Statement: 
+                    - 
+                      Effect: Allow
+                      Action:
+                        - "s3:GetObject"
+                        - "s3:GetObjectVersion"
+                        - "s3:GetBucketVersioning"
+                        - "s3:PutObject"
+                      Resource: 
+                        - !GetAtt PipelineBucket.Arn
+                        - !Join ['', [!GetAtt PipelineBucket.Arn, "/*"]]
+                    - 
+                      Effect: Allow
+                      Action:
+                        - "s3:GetObject"
+                        - "s3:GetObjectVersion"
+                        - "s3:GetBucketVersioning"
+                        - "s3:PutObject"
+                        - "s3:PutObjectAcl"
+                      Resource: 
+                        - !GetAtt DeployBucket.Arn
+                        - !Join ['', [!GetAtt DeployBucket.Arn, "/*"]]
+                    -
+                      Effect: Allow
+                      Action:
+                        - "logs:CreateLogGroup"
+                        - "logs:CreateLogStream"
+                        - "logs:PutLogEvents"
+                        - "cloudfront:CreateInvalidation"
+                      Resource:
+                        - "*"
+        ```
+    * 
