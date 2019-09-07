@@ -46,6 +46,9 @@ true, `componentDidMount` is not called on the component, and `componentDidUpdat
         * `options.suspenseFallback`: (`Boolean` [optional]): If set to true, when rendering `Suspense` enzyme will replace all the lazy components in children with `fallback` element prop. Otherwise it won't handle fallback of lazy component. Default to `true`. Note: not supported in React < 16.6.
     * **Returns**
       * `ShallowWrapper`: The wrapper instance around the rendered output.
+
+---
+
 2. ## Static Rendering API
   * Use enzyme's `render` function to generate HTML from your React tree, and analyze the resulting HTML structure.
   * `Render` returns a wrapper very similar to the other renderers in enzyme, `mount` and `shallow`; however, `render` uses a third party HTML parsing and traversal library **Cheerio**.
@@ -87,6 +90,9 @@ true, `componentDidMount` is not called on the component, and `componentDidUpdat
         });
       });
       ```
+
+---
+
 3. ## Full Rendering API (mount(...))
   * Full DOM rendering is ideal for use cases where you have components that may interact with DOM APIs
   * Full DOM rendering requires that a full DOM API be available at the global scope. 
@@ -121,3 +127,18 @@ true, `componentDidMount` is not called on the component, and `componentDidUpdat
         });
       });
       ```
+  * **mount(node[, options]) => ReactWrapper**
+    * **Arguments**
+      * `node` (`ReactElement`): The node to render
+      * `options` (`Object` [optional]):
+      * `options.context`: (`Object` [optional]): Context to be passed into the component
+      * `options.attachTo`: (`DOMElement` [optional]): DOM Element to attach the component to.
+      * `options.childContextTypes`: (`Object` [optional]): Merged contextTypes for all children of the wrapper.
+      * `options.wrappingComponent`: (`ComponentType` [optional]): A component that will render as a parent of the `node`. It can be used to provide context to the `node`, among other things. See the `getWrappingComponent()`` docs for an example. **Note**: `wrappingComponent` must render its children.
+      * `options.wrappingComponentProps`: (`Object` [optional]): Initial props to pass to the `wrappingComponent` if it is specified.
+    * **Returns**
+      * `ReactWrapper`: The wrapper instance around the rendered output.
+
+---
+
+4. 
