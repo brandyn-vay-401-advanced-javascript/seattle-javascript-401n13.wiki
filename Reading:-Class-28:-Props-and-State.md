@@ -27,3 +27,10 @@
 
   * #### Access Previous State Using Updater
     * When building React applications, there are times when you'll want to calculate state based the component’s previous state. You cannot always trust `this.state` to hold the correct state immediately after calling `setState()`, as it is always equal to the state rendered on the screen.
+    * `setState()` should be treated asynchronously — in other words, do not always expect that the state has changed after calling `setState()`.
+  * #### Wrapping Up
+    * When working with `setState()`, these are the major things you should know:
+      * Update to a component state should be done using `setState()`
+      * You can pass an object or a function to `setState()`
+      * Pass a function when you can to update state multiple times
+      * Do not depend on this.state immediately after calling `setState()` and make use of the updater function instead.
