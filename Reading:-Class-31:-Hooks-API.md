@@ -7,7 +7,7 @@
 
   * **State Hook**
     * This example renders a counter. When you click the button, it increments the value:
-```react
+```javascript
 import React, { useState } from 'react';
 
 function Example() {
