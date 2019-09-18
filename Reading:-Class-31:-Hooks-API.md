@@ -97,4 +97,71 @@ function FriendStatus(props) {
 }
 ```
 
-  * 
+  * In this example, React would unsubscribe from our `ChatAPI` when the component unmounts, as well as before re-running the effect due to a subsequent render.
+  * Just like with `useState`, you can use more than a single effect in a component:
+
+```javascript
+function FriendStatusWithCounter(props) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    document.title = `You clicked ${count} times`;
+  });
+
+  const [isOnline, setIsOnline] = useState(null);
+  useEffect(() => {
+    ChatAPI.subscribeToFriendStatus(props.friend.id, handleStatusChange);
+    return () => {
+      ChatAPI.unsubscribeFromFriendStatus(props.friend.id, handleStatusChange);
+    };
+  });
+
+  function handleStatusChange(status) {
+    setIsOnline(status.isOnline);
+  }
+```
+
+  * Hooks let you organize side effects in a component by what pieces are related (such as adding and removing a subscription), rather than forcing a split based on lifecycle methods.
+
+---
+
+  * **Using the Effect Hook**
+    * The Effect Hook lets you perform side effects in function components:
+
+```javascript
+import React, { useState, useEffect } from 'react';
+
+function Example() {
+  const [count, setCount] = useState(0);
+
+  // Similar to componentDidMount and componentDidUpdate:
+  useEffect(() => {
+    // Update the document title using the browser API
+    document.title = `You clicked ${count} times`;
+  });
+
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+    </div>
+  );
+}
+```
+  * This snippet is based on the `counter example from the previous page`, but we added a new feature to it: we set the document title to a custom message including the number of clicks.
+  * Data fetching, setting up a subscription, and manually changing the DOM in React components are all examples of side effects. Whether or not you’re used to calling these operations “side effects” (or just “effects”), you’ve likely performed them in your components before.
+  * There are two common kinds of side effects in React components: those that don’t require cleanup, and those that do.
+
+---
+
+  * **Effects Without Cleanup**
+    * Sometimes, we want to run some additional code after React has updated the DOM. Network requests, manual DOM mutations, and logging are common examples of effects that don’t require a cleanup. We say that because we can run them and immediately forget about them.
+
+---
+
+  * **Rules of Hooks**
+    * Hooks are JavaScript functions, but they impose two additional rules:
+      * Only call Hooks **at the top level**. Don’t call Hooks inside loops, conditions, or nested functions.
+      * Only call Hooks **from React function components**. Don’t call Hooks from regular JavaScript functions. (There is just one other valid place to call Hooks — your own custom Hooks. We’ll learn about them in a moment.)
+    * React provides a linter plugin to enforce these rules automatically. They understand these rules might seem limiting or confusing at first, but they are essential to making Hooks work well.
