@@ -55,6 +55,12 @@ Key gets placed in index of 16.
     * Each index of the array can hold many types of values. The trick is how the values are stored in comparison to efficiency. 
     *  Each Index of the array contain “buckets”. Each of these “buckets” holds one key/value pair combination. When there is no entry in a specific bucket, the buckets (each index of the array) all start null. The hash table starts each bucket empty and overwrites their value once a key generates a hashCode that corresponds with an index.
   * **Collisions**
+    * A collision occurs when more than one key hashes to the same index in an array. As mentioned earlier, a “perfect hash” will never have any collisions.
+    * If two keys ever ultimately resolved to the same index, then two calls to `.Add(key, val)` with different keys would overwrite each other.
+    * Collisions are solved by changing the initial state of the buckets. Instead of starting them all as null we can initialize a LinkedList in each one.
+      * If two keys resolve to the same index in the array then their key/value pairs can be stored as a node in a linked list. Each index in the array is called a “bucket” because it can store multiple key/value pairs.
+    * 
+    * 
     * 
     * 
     * 
