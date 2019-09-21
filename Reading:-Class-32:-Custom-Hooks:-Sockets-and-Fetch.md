@@ -91,15 +91,31 @@ export default Counter;
 
 ---
 
-2. ### React Hooks you Should Have in Your Toolbox
+2. Building Your Own Hooks
+  * Building your own Hooks lets you extract component logic into reusable functions.
+  * **Extracting a Custom Hook**
+    * When we want to share logic between two JavaScript functions, we extract it to a third function.
+    * Unlike a React component, a custom Hook doesn’t need to have a specific signature. We can decide what it takes as arguments, and what, if anything, it should return. In other words, it’s just like a normal function. Its name should always start with `use` so that you can tell at a glance that the `rules of Hooks` apply to it.
+  * **Using a Custom Hook**
+    * Custom Hooks are a convention that naturally follows from the design of Hooks, rather than a React feature.
+    * Do I have to name my custom Hooks starting with “use”?
+      * Please do. This convention is very important. Without it, we wouldn’t be able to automatically check for violations of `rules of Hooks` because we couldn’t tell if a certain function contains calls to Hooks inside of it.
+    * How does a custom Hook get isolated state?
+      * Each call to a Hook gets isolated state. 
+    * **Since Hooks are functions, we can pass information between them.**
+    * Custom Hooks offer the flexibility of sharing logic that wasn’t possible in React components before. You can write custom Hooks that cover a wide range of use cases like form handling, animation, declarative subscriptions, timers, and probably many more we haven’t considered.
+    * Try to resist adding abstraction too early. Now that function components can do more, it’s likely that the average function component in your codebase will become longer. This is normal — don’t feel like you have to immediately split it into Hooks.
+---
+
+3. ### React Hooks you Should Have in Your Toolbox
   * For more info on these hooks, please go [here](https://blog.bitsrc.io/10-react-custom-hooks-you-should-have-in-your-toolbox-aa27d3f5564d)
-  * useArray hook
-  * react-use-form-state hook
-  * react-fetch-hook
-  * useMedia hook
-  * react-useportal hook
-  * react-firebase-hooks
-  * use-onClickOutside hook
-  * useIntersectionObserver hook
-  * use-location hook
-  * use-redux hook
+    * useArray hook
+    * react-use-form-state hook
+    * react-fetch-hook
+    * useMedia hook
+    * react-useportal hook
+    * react-firebase-hooks
+    * use-onClickOutside hook
+    * useIntersectionObserver hook
+    * use-location hook
+    * use-redux hook
