@@ -59,10 +59,28 @@ Key gets placed in index of 16.
     * If two keys ever ultimately resolved to the same index, then two calls to `.Add(key, val)` with different keys would overwrite each other.
     * Collisions are solved by changing the initial state of the buckets. Instead of starting them all as null we can initialize a LinkedList in each one.
       * If two keys resolve to the same index in the array then their key/value pairs can be stored as a node in a linked list. Each index in the array is called a “bucket” because it can store multiple key/value pairs.
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
+    * Since different keys can lead to the same bucket it’s important to store the entire key/value pair in the bucket, not just the value. The key must be stored with the value!
+      * If only values were stored in buckets then it would be impossible to determine which value to return when a key led you to a bucket.
+    * Here’s an actual example of just one bucket in a real hash map. In this example the two different keys `"Pioneer Square"` and `"Alki Beach"` happen to ultimately resolve to the same bucket.
+      * When we look at the bucket we see a representation of the Linked List that exists there. Pioneer Square was added first, so it’s at the front of the list. Then there’s Alki Beach as the second element in the linked list. Notice that both of them store the entire key/value pair.
+```javascript
+hashMap.Add("Pioneer Square", 98104);
+hashMap.Add("Alki Beach", 98116);
+```
+```
+Bucket 92: [{Pioneer Square: 98104} --> {Alki Beach: 98116}]
+```
+  * If we didn’t store the key, the bucket would look like this. Accessing `.get("Pioneer Square")` or `.get("Alki Beach")` would hash the keys and still lead to bucket 92, but it would be impossible to tell which of the zip code values there to return.
+
+```javascript
+Bucket 92: [{98104} --> {98116}]
+```
+  * 
+  * 
+  * 
+  * 
+  * 
+  * 
+  * 
+  * 
 
