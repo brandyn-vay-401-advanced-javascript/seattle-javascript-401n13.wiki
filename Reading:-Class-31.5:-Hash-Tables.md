@@ -51,9 +51,9 @@ Value = "Josie"
 Key gets placed in index of 16. 
 ```
 
-    * We now know that our key Cat maps to index 16 of the array. We can view into this index and find “Josie”, our value quickly.
+  * We now know that our key Cat maps to index 16 of the array. We can view into this index and find “Josie”, our value quickly.
     * Each index of the array can hold many types of values. The trick is how the values are stored in comparison to efficiency. 
-      *  Each Index of the array contain “buckets”. Each of these “buckets” holds one key/value pair combination. When there is no entry in a specific bucket, the buckets (each index of the array) all start null. The hash table starts each bucket empty and overwrites their value once a key generates a hashCode that corresponds with an index.
+    *  Each Index of the array contain “buckets”. Each of these “buckets” holds one key/value pair combination. When there is no entry in a specific bucket, the buckets (each index of the array) all start null. The hash table starts each bucket empty and overwrites their value once a key generates a hashCode that corresponds with an index.
   * **Collisions**
     * 
     * 
