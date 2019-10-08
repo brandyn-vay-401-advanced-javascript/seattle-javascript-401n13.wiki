@@ -12,6 +12,6 @@
 * Unlike other DOM elements, HTML form elements work differently in React.
 * The form data, for instance, is usually handled by the component rather than the DOM, and is usually implemented using controlled components.
 * How controlled components work in React:
-	* ![Controlled Component Diagram](https://process.filestackapi.com/cache=expiry:max/Qb7pi8kTzenybAUcijaB)
+![Controlled Component Diagram](https://process.filestackapi.com/cache=expiry:max/Qb7pi8kTzenybAUcijaB)
 * 
 
