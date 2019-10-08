@@ -37,4 +37,6 @@ Reading: Class 38: Remote APIs
 #### React Suspense
 * It aims to help with handling async operations respectively in regard to CPU power and data fetching.
 	* Suspense allows you to defer rendering part of your application tree until some condition is met (for example, data from an endpoint or a resource is loaded).
-* 
+* **Why React Suspense?**
+	* The key module that makes Suspense work is the `createFetcher` function.
+	* Suspense helps with async rendering by deferring rendering part of your application tree until some data or resource has been fetched.
