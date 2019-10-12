@@ -20,3 +20,21 @@ Reading: Class 39: Combined Reducers, Drag and Drop
 |  `dragover` | `ondragover`	|	…a dragged item is being dragged over a valid drop target, every few hundred milliseconds.|
 | `dragstart` | `ondragstart`  | …the user starts dragging an item.  |
 | `drop` | `ondrop` | …an item is dropped on a valid drop target. |
+
+---
+
+#### Interfaces
+* The HTML Drag and Drop interfaces are `DragEvent`, `DataTransfer`, `DataTransferItem` and `DataTransferItemList`.
+* The `DragEvent` interface has a constructor and one `dataTransfer` property, which is a `DataTransfer` object.
+* `DataTransfer` objects include the drag event's state, such as the type of drag being done (like `copy` or `move`), the drag's data (one or more items).
+* The `DragEvent` and `DataTransfer` interfaces should be the only ones needed to add HTML Drag and Drop capabilities to an application.
+* Each `DataTransfer` object contains an `items` property, which is a `list` of `DataTransferItem` objects. 
+	* A `DataTransferItem` object represents a single drag item, each with a `kind` property (either `string` or `file`) and a `type` property for the data item's MIME type.
+* The `DataTransferItemList` object is a list of `DataTransferItem` objects.
+	* The list object has methods to add a drag item to the list, remove a drag item from the list, and clear the list of all drag items.
+* A key difference between the `DataTransfer` and `DataTransferItem` interfaces is that the former uses the synchronous `getData()` method to access a drag item's data, but the latter instead uses the asynchronous `getAsString()` method.
+
+---
+
+#### The Basics
+* 
