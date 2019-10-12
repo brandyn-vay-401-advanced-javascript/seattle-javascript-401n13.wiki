@@ -33,8 +33,3 @@ Reading: Class 39: Combined Reducers, Drag and Drop
 * The `DataTransferItemList` object is a list of `DataTransferItem` objects.
 	* The list object has methods to add a drag item to the list, remove a drag item from the list, and clear the list of all drag items.
 * A key difference between the `DataTransfer` and `DataTransferItem` interfaces is that the former uses the synchronous `getData()` method to access a drag item's data, but the latter instead uses the asynchronous `getAsString()` method.
-
----
-
-#### The Basics
-* 
