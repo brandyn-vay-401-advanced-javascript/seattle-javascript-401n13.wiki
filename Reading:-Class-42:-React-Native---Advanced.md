@@ -1,4 +1,3 @@
-Reading Class 42: React Native - Advanced
 #### React Native - Advanced
 * **React Native Deployments**
 	* The native code manages, the native stuff. It’s written in Objective-C (iOS) or Java (Android)
